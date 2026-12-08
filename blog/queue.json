@@ -3,14 +3,6 @@
   "updated": "2026-12-08",
   "awaiting": [
     {
-      "slug": "obnovlenie-kuhni-zamena-fasadov",
-      "path": "articles/obnovlenie-kuhni-zamena-fasadov.md",
-      "title": "Замена фасадов кухни: когда не нужно покупать всё заново",
-      "description": "Когда достаточно заменить фасады, столешницу и фурнитуру, а когда нужна новая кухня. Чек-лист осмотра корпусов. Москва и область.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/preview/3e485f99c9ad/obnovlenie-kuhni-zamena-fasadov/"
-    },
-    {
       "slug": "skolko-stoit-kuhnya-na-zakaz",
       "path": "articles/skolko-stoit-kuhnya-na-zakaz.md",
       "title": "Сколько стоит кухня на заказ и из чего складывается цена",
@@ -20,5 +12,12 @@
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "obnovlenie-kuhni-zamena-fasadov",
+      "title": "Замена фасадов кухни: когда не нужно покупать всё заново",
+      "url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/obnovlenie-kuhni-zamena-fasadov/",
+      "date": "2026-12-08"
+    }
+  ]
 }
