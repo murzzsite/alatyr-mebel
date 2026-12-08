@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /blog/preview/
+
+Sitemap: https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/sitemap.xml

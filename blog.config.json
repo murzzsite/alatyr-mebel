@@ -1,0 +1,39 @@
+{
+  "siteName": "Мебель на заказ «Алатырь»",
+  "siteUrl": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai",
+  "lang": "ru",
+  "repo": "murzzsite/alatyr-mebel",
+  "ref": "YRAXFVXLL3",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи от Мебель на заказ «Алатырь»",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Мебель на заказ «Алатырь»",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Оставьте заявку: разберём вашу ситуацию и подскажем следующий шаг.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#contact",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html"
+  ],
+  "indexNowKey": "2b30e64c2c20f7bce942228b6691a4e1",
+  "previewSecret": "7d43ae8e5e3a9336",
+  "theme": {
+    "accent": "var(--amber-d)",
+    "bg": "var(--bg)",
+    "surface": "var(--surf)",
+    "ink": "var(--ink)",
+    "text": "var(--ink)",
+    "soft": "var(--mute)",
+    "accent-soft": "color-mix(in srgb, var(--amber-d) 12%, #ffffff)"
+  }
+}
