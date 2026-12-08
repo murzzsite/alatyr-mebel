@@ -1,17 +1,14 @@
 {
   "site": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai",
   "updated": "2026-12-08",
-  "awaiting": [
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "skolko-stoit-kuhnya-na-zakaz",
-      "path": "articles/skolko-stoit-kuhnya-na-zakaz.md",
       "title": "Сколько стоит кухня на заказ и из чего складывается цена",
-      "description": "Из чего складывается цена кухни на заказ: размеры, фасады, столешница, фурнитура и техника. Кухни от 160 000 ₽, расчёт после замера.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/preview/8ac94d9c1597/skolko-stoit-kuhnya-na-zakaz/"
+      "date": "2026-12-15"
     }
   ],
-  "scheduled": [],
   "published": [
     {
       "slug": "obnovlenie-kuhni-zamena-fasadov",
