@@ -100,6 +100,9 @@ section{position:relative}
 /* услуги */
 .services{padding:clamp(80px,12vw,200px) var(--pad) clamp(40px,6vw,100px)}
 .services h2,.process h2,.faq h2,.contact h2,.refresh h2{font-size:clamp(36px,5.4vw,88px)}
+.services__note{margin-top:clamp(36px,5vw,64px);max-width:34em}
+.services__note h3{font-size:clamp(22px,2.2vw,32px);line-height:1.15}
+.services__note p{margin-top:12px;font-size:clamp(17px,1.4vw,21px)}
 .rows{margin-top:clamp(32px,5vw,72px)}
 .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,2fr);gap:24px;align-items:center;padding:clamp(22px,3vw,40px) 0;text-decoration:none;background:var(--bg);transition:background .4s var(--ease),padding .5s var(--ease)}
 .rows li+li .row{box-shadow:none}
