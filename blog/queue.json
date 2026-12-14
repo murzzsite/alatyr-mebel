@@ -1,7 +1,24 @@
 {
   "site": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai",
-  "updated": "2026-12-13",
-  "awaiting": [],
+  "updated": "2026-12-14",
+  "awaiting": [
+    {
+      "slug": "iz-chego-delat-mebel-ldsp-ili-massiv",
+      "path": "articles/iz-chego-delat-mebel-ldsp-ili-massiv.md",
+      "title": "ЛДСП или массив: как выбрать материал для мебели",
+      "description": "Чем отличаются ЛДСП и массив дерева для корпусной мебели, где уместен каждый материал и какие вопросы задать до заказа.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/preview/c46580fb4a81/iz-chego-delat-mebel-ldsp-ili-massiv/"
+    },
+    {
+      "slug": "shkaf-na-zakaz-v-nishu",
+      "path": "articles/shkaf-na-zakaz-v-nishu.md",
+      "title": "Шкаф в нишу на заказ: что продумать заранее",
+      "description": "Как спланировать встроенный или корпусный шкаф под нишу или стену: что хранить, какие двери выбрать и что проверить перед заказом.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/preview/478c6352e3fc/shkaf-na-zakaz-v-nishu/"
+    }
+  ],
   "scheduled": [
     {
       "slug": "skolko-stoit-kuhnya-na-zakaz",
