@@ -1,6 +1,6 @@
 {
   "site": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "awaiting": [
     {
       "slug": "iz-chego-delat-mebel-ldsp-ili-massiv",
@@ -19,14 +19,14 @@
       "preview_url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/preview/478c6352e3fc/shkaf-na-zakaz-v-nishu/"
     }
   ],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "skolko-stoit-kuhnya-na-zakaz",
       "title": "Сколько стоит кухня на заказ и из чего складывается цена",
+      "url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/skolko-stoit-kuhnya-na-zakaz/",
       "date": "2026-12-15"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "obnovlenie-kuhni-zamena-fasadov",
       "title": "Замена фасадов кухни: когда не нужно покупать всё заново",
