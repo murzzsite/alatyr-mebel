@@ -202,7 +202,7 @@
     </label>
     <label>Размеры, район, пожелания<textarea name="comment" rows="3"></textarea></label>
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-    <label class="agree"><input type="checkbox" name="consent"><span>Согласен на обработку данных, <a href="privacy.html" target="_blank">политика</a></span></label>
+    <label class="agree"><input type="checkbox" name="consent" required><span><a href="consent.html" target="_blank" rel="noopener">Даю согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></span></label>
     <button class="btn btn--amber" type="submit" data-magnetic><span>Отправить заявку</span></button>
     <p class="form__note" id="formNote" role="status"></p>
   </form>
@@ -258,5 +258,5 @@
 <script src="motion.js" defer></script>
 <script src="script.js?v=3" defer></script>
 <script type="module" src="scene.js"></script>
-</body>
+<script src="cookie.js" defer></script></body>
 </html>
