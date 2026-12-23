@@ -4,6 +4,7 @@ description: "Подготовьте план помещения, размеры
 slug: "zamery-kuhni-pered-zakazom"
 category: "Кухни"
 status: draft
+notified: true
 ---
 
 ## Подготовьте план
