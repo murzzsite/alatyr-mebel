@@ -3,7 +3,7 @@ title: "Что измерить и сфотографировать перед �
 description: "Подготовьте план помещения, размеры, технику и пожелания и обсудите их с мебельщиком."
 slug: "zamery-kuhni-pered-zakazom"
 category: "Кухни"
-status: draft
+status: approved
 notified: true
 ---
 
