@@ -5,6 +5,7 @@ slug: "zamery-kuhni-pered-zakazom"
 category: "Кухни"
 status: approved
 notified: true
+date: 2027-01-05
 ---
 
 ## Подготовьте план

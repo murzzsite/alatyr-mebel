@@ -1,21 +1,17 @@
 {
   "site": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai",
-  "updated": "2026-12-23",
-  "awaiting": [
-    {
-      "slug": "zamery-kuhni-pered-zakazom",
-      "path": "articles/zamery-kuhni-pered-zakazom.md",
-      "title": "Что измерить и сфотографировать перед заказом кухни",
-      "description": "Подготовьте план помещения, размеры, технику и пожелания и обсудите их с мебельщиком.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/preview/5ba4569c80a0/zamery-kuhni-pered-zakazom/"
-    }
-  ],
+  "updated": "2026-12-24",
+  "awaiting": [],
   "scheduled": [
     {
       "slug": "shkaf-na-zakaz-v-nishu",
       "title": "Шкаф в нишу на заказ: что продумать заранее",
       "date": "2026-12-29"
+    },
+    {
+      "slug": "zamery-kuhni-pered-zakazom",
+      "title": "Что измерить и сфотографировать перед заказом кухни",
+      "date": "2027-01-05"
     }
   ],
   "published": [
