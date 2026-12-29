@@ -1,13 +1,8 @@
 {
   "site": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "shkaf-na-zakaz-v-nishu",
-      "title": "Шкаф в нишу на заказ: что продумать заранее",
-      "date": "2026-12-29"
-    },
     {
       "slug": "zamery-kuhni-pered-zakazom",
       "title": "Что измерить и сфотографировать перед заказом кухни",
@@ -15,6 +10,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "shkaf-na-zakaz-v-nishu",
+      "title": "Шкаф в нишу на заказ: что продумать заранее",
+      "url": "https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/shkaf-na-zakaz-v-nishu/",
+      "date": "2026-12-29"
+    },
     {
       "slug": "iz-chego-delat-mebel-ldsp-ili-massiv",
       "title": "ЛДСП или массив: как выбрать материал для мебели",
