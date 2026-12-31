@@ -24,7 +24,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Блог — Мебель на заказ «Алатырь»","url":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/","blogPost":[{"@type":"BlogPosting","headline":"Шкаф в нишу на заказ: что продумать заранее","url":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/shkaf-na-zakaz-v-nishu/","datePublished":"2026-12-29"},{"@type":"BlogPosting","headline":"ЛДСП или массив: как выбрать материал для мебели","url":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/iz-chego-delat-mebel-ldsp-ili-massiv/","datePublished":"2026-12-22"},{"@type":"BlogPosting","headline":"Сколько стоит кухня на заказ и из чего складывается цена","url":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/skolko-stoit-kuhnya-na-zakaz/","datePublished":"2026-12-15"},{"@type":"BlogPosting","headline":"Замена фасадов кухни: когда не нужно покупать всё заново","url":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/obnovlenie-kuhni-zamena-fasadov/","datePublished":"2026-12-08"}]}</script>
 </head>
 <body class="b-page">
@@ -95,7 +94,41 @@
     <a href="https://t.me/mebelAlatyr" target="_blank" rel="noopener">Telegram</a>
   </div>
 </footer>
-<script src="/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8 || nav.classList.contains('is-open'));
+  window.addEventListener('scroll', update, {passive: true});
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('is-open', open);
+    update();
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 
 
 </body>

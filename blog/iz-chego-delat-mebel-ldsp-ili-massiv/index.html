@@ -24,7 +24,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ЛДСП или массив: как выбрать материал для мебели","description":"Чем отличаются ЛДСП и массив дерева для корпусной мебели, где уместен каждый материал и какие вопросы задать до заказа.","inLanguage":"ru","datePublished":"2026-12-22","dateModified":"2026-12-22","mainEntityOfPage":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/iz-chego-delat-mebel-ldsp-ili-massiv/","author":{"@type":"Organization","name":"Мебель на заказ «Алатырь»"},"publisher":{"@type":"Organization","name":"Мебель на заказ «Алатырь»","url":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/"},{"@type":"ListItem","position":3,"name":"ЛДСП или массив: как выбрать материал для мебели","item":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/iz-chego-delat-mebel-ldsp-ili-massiv/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ЛДСП это временное решение?","acceptedAnswer":{"@type":"Answer","text":"Нет. Это распространённый материал для корпусов. Срок службы зависит от качества плиты, кромки, фурнитуры и условий."}},{"@type":"Question","name":"Нужен ли массиву особый уход?","acceptedAnswer":{"@type":"Answer","text":"Дерево чувствительно к влажности и перепадам температуры, поэтому покрытие и уход важны."}},{"@type":"Question","name":"Можно ли сочетать материалы?","acceptedAnswer":{"@type":"Answer","text":"Это стоит обсудить на этапе проекта: что-то делают из плиты, что-то из дерева."}}]}</script>
@@ -138,7 +137,41 @@
     <a href="https://t.me/mebelAlatyr" target="_blank" rel="noopener">Telegram</a>
   </div>
 </footer>
-<script src="/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8 || nav.classList.contains('is-open'));
+  window.addEventListener('scroll', update, {passive: true});
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('is-open', open);
+    update();
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 
 
 </body>

@@ -24,7 +24,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Замена фасадов кухни: когда не нужно покупать всё заново","description":"Когда достаточно заменить фасады, столешницу и фурнитуру, а когда нужна новая кухня. Чек-лист осмотра корпусов. Москва и область.","inLanguage":"ru","datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/obnovlenie-kuhni-zamena-fasadov/","author":{"@type":"Organization","name":"Мебель на заказ «Алатырь»"},"publisher":{"@type":"Organization","name":"Мебель на заказ «Алатырь»","url":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/"},{"@type":"ListItem","position":3,"name":"Замена фасадов кухни: когда не нужно покупать всё заново","item":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/blog/obnovlenie-kuhni-zamena-fasadov/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно заменить только фасады?","acceptedAnswer":{"@type":"Answer","text":"Да, если корпус в порядке. Можно заменить фасады, столешницу и фурнитуру по отдельности или вместе."}},{"@type":"Question","name":"Что прислать для оценки?","acceptedAnswer":{"@type":"Answer","text":"Фото кухни целиком, фото проблемных мест и размеры."}},{"@type":"Question","name":"Подойдут ли новые фасады к старым корпусам?","acceptedAnswer":{"@type":"Answer","text":"Их изготавливают по размерам ваших корпусов, поэтому нужен замер."}},{"@type":"Question","name":"Работаете в области?","acceptedAnswer":{"@type":"Answer","text":"Да, в Москве и Московской области."}}]}</script>
@@ -115,7 +114,41 @@
     <a href="https://t.me/mebelAlatyr" target="_blank" rel="noopener">Telegram</a>
   </div>
 </footer>
-<script src="/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8 || nav.classList.contains('is-open'));
+  window.addEventListener('scroll', update, {passive: true});
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('is-open', open);
+    update();
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 
 
 </body>
