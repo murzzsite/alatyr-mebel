@@ -261,7 +261,17 @@ function prepare(a) {
 }
 published.forEach(prepare);
 
+const formTopics = {
+  "shkaf-na-zakaz-v-nishu": "closet",
+  "skolko-stoit-kuhnya-na-zakaz": "kitchen",
+  "obnovlenie-kuhni-zamena-fasadov": "facades",
+  "zamery-kuhni-pered-zakazom": "measure"
+};
 function renderArticle(a, { preview = false } = {}) {
+  const hint = Object.prototype.hasOwnProperty.call(formTopics, a.slug) && !preview ? formTopics[a.slug] : '';
+  const inquiryUrl = hint && ctaUrl === BASE + '/#contact'
+    ? BASE + '/?topic=' + encodeURIComponent(hint) + '#contact'
+    : ctaUrl;
   const { html, toc } = prepare(a);
   const rt = a.fm.reading_time;
   const url = `${SITE}/blog/${a.slug}/`;
@@ -293,7 +303,7 @@ function renderArticle(a, { preview = false } = {}) {
   <aside class="b-cta"><h2>${esc(CFG.ctaTitle || 'Остались вопросы?')}</h2><p>${esc(CFG.ctaText || 'Оставьте заявку — разберём вашу ситуацию и подскажем следующий шаг.')}</p><a class="btn btn--primary b-cta__btn" href="${ctaUrl}">${esc(CFG.ctaButton || 'Оставить заявку')}</a></aside>
 </article>
 ${related.length && !preview ? `<section class="b-related"><h2>Читайте также</h2><div class="b-grid">${related.map(x => cardHtml(x)).join('')}</div></section>` : ''}`;
-  return page({ title: a.fm.title || h1, description: a.fm.description || '', canonical: url, robots: preview ? 'noindex, nofollow' : '', ogImage: img, ogType: 'article', body, jsonld: preview ? [] : jsonld, bodyClass: 'b-page' });
+  return page({ title: a.fm.title || h1, description: a.fm.description || '', canonical: url, robots: preview ? 'noindex, nofollow' : '', ogImage: img, ogType: 'article', body, jsonld: preview ? [] : jsonld, bodyClass: 'b-page' }).replaceAll('href="' + ctaUrl + '"', () => 'href="' + inquiryUrl + '"');
 }
 
 // ---------- главная: блок «Полезные статьи» ----------

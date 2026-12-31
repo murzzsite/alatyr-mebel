@@ -28,6 +28,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","logo":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/logo-mark.png","image":"https://xn----8sbabtb6bcc2cv2ihh.xn--p1ai/og-image.png","name":"Мебель на заказ «Алатырь»","description":"Кухни, шкафы, диваны, кровати, офисная мебель и мебель из массива на заказ","areaServed":["Москва","Московская область"],"openingHours":"Mo-Su","sameAs":["https://t.me/mebelAlatyr"]}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
+<style id="topic-style">
+#leadForm .from-article[hidden] {display:none}
+#leadForm .from-article {grid-column:1/-1;min-width:0;background:#e3ebe9;padding:15px 17px;border-radius:18px;text-align:left;color:var(--ink);font:inherit}
+#leadForm .from-article strong {font-weight:650;font-size:16px;line-height:1.35}
+#leadForm .from-article p {margin:5px 0 2px;max-width:49ch;font-size:16px;line-height:1.45;color:inherit}
+#leadForm .from-article button {font:inherit;font-weight:600;line-height:1.3;font-size:15px;color:#263e39;background:none;cursor:pointer;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px;padding:6px 0;border:none;white-space:normal}
+#leadForm .from-article button:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+</style>
 </head>
 <body>
 
@@ -203,7 +211,8 @@
         <option>Кухня</option><option>Шкаф</option><option>Диван или кровать</option><option>Офисная мебель</option><option>Мебель из массива</option><option>Обновить старую мебель</option><option>Другое</option>
       </select>
     </label>
-    <label>Размеры, район, пожелания<textarea name="comment" rows="3"></textarea></label>
+    <div class="from-article" hidden data-topic-hint><strong>Подходит для вашей заявки?</strong><p></p><button type="button">Добавить в комментарий</button></div>
+      <label>Размеры, район, пожелания<textarea name="comment" rows="3"></textarea></label>
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
     <label class="agree"><input type="checkbox" name="consent" required><span><a href="consent.html" target="_blank" rel="noopener">Даю согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></span></label>
     <button class="btn btn--amber" type="submit" data-magnetic><span>Отправить заявку</span></button>
@@ -261,5 +270,63 @@
 <script src="motion.js" defer></script>
 <script src="script.js?v=671e6cac53" defer></script>
 <script type="module" src="scene.js"></script>
-<script src="cookie.js" defer></script></body>
+<script src="cookie.js" defer></script><script id="article-topic">
+(() => {
+  function prepareTopic() {
+    const key = new URLSearchParams(location.search).getAll('topic');
+    if (location.hash !== '#contact' || key.length !== 1) return;
+    const topics = {
+      "closet": [
+            "Шкаф",
+            "Нужен шкаф в нишу. Подскажите, какие размеры снять для расчёта."
+      ],
+      "kitchen": [
+            "Кухня",
+            "Хочу обсудить планировку и стоимость кухни на заказ."
+      ],
+      "facades": [
+            "Обновить старую мебель",
+            "Хочу заменить фасады кухни и сохранить существующие корпуса."
+      ],
+      "measure": [
+            "Кухня",
+            "Хочу подготовить размеры и фото кухни для предварительного расчёта."
+      ]
+};
+    if (!Object.prototype.hasOwnProperty.call(topics, key[0])) return;
+    const [service, phrase] = topics[key[0]];
+    const form = document.getElementById('leadForm');
+    const box = form?.querySelector('[data-topic-hint]');
+    const choice = form?.elements.namedItem('kind');
+    const comment = form?.elements.namedItem('comment');
+    if (!box || !choice || !comment || choice.selectedIndex !== 0 || comment.value.trim()) return;
+    if (!Array.from(choice.options).some(option => option.value === service)) return;
+    choice.value = service;
+    choice.dispatchEvent(new Event('change', {bubbles:true}));
+    box.querySelector('p').textContent = phrase;
+    let active = true;
+    const originalHint = comment.placeholder;
+    const refresh = () => {
+      box.hidden = !active || service !== choice.value || comment.value.includes(phrase);
+      comment.placeholder = active && service === choice.value ? 'Дополните, если хотите' : originalHint;
+    };
+    box.querySelector('button').addEventListener('click', () => {
+      if (choice.value !== service || comment.value.includes(phrase)) return;
+      const prefix = !comment.value || /\s$/.test(comment.value) ? '' : (comment.tagName === 'INPUT' ? ' ' : '\n');
+      comment.value += prefix + phrase;
+      comment.dispatchEvent(new Event('input',{bubbles:true}));
+      comment.focus();
+      comment.setSelectionRange(comment.value.length, comment.value.length);
+    });
+    choice.addEventListener('change', refresh);
+    comment.addEventListener('input', refresh);
+    document.addEventListener('click', () => queueMicrotask(refresh));
+    form.addEventListener('reset', () => { active = false; refresh(); });
+    refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareTopic, {once:true});
+  else prepareTopic();
+})();
+</script>
+</body>
 </html>
